@@ -1,26 +1,97 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --sb-navy-950: #091326;
+  --sb-navy-900: #0f1e3d;
+  --sb-navy-800: #172b54;
+  --sb-navy-700: #223b6e;
+
+  --sb-blue-600: #2563eb;
+  --sb-blue-500: #3b82f6;
+  --sb-blue-100: #dbeafe;
+  --sb-blue-50: #eff6ff;
+
+  --sb-purple-600: #7c3aed;
+  --sb-purple-500: #8b5cf6;
+  --sb-purple-100: #ede9fe;
+  --sb-purple-50: #f5f3ff;
+
+  --sb-cyan-600: #0891b2;
+  --sb-cyan-500: #06b6d4;
+  --sb-cyan-400: #22d3ee;
+  --sb-cyan-50: #ecfeff;
+
+  --sb-surface: #ffffff;
+  --sb-surface-muted: #f4f7fb;
+  --sb-surface-subtle: #eaf0f8;
+
+  --sb-text-primary: #0f1e3d;
+  --sb-text-secondary: #475569;
+  --sb-text-muted: #64748b;
+
+  --sb-border: #e2e8f0;
+  --sb-border-strong: #cbd5e1;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy-950: var(--sb-navy-950);
+  --color-navy-900: var(--sb-navy-900);
+  --color-navy-800: var(--sb-navy-800);
+  --color-navy-700: var(--sb-navy-700);
+
+  --color-electric-600: var(--sb-blue-600);
+  --color-electric-500: var(--sb-blue-500);
+  --color-electric-100: var(--sb-blue-100);
+  --color-electric-50: var(--sb-blue-50);
+
+  --color-brand-purple-600: var(--sb-purple-600);
+  --color-brand-purple-500: var(--sb-purple-500);
+  --color-brand-purple-100: var(--sb-purple-100);
+  --color-brand-purple-50: var(--sb-purple-50);
+
+  --color-brand-cyan-600: var(--sb-cyan-600);
+  --color-brand-cyan-500: var(--sb-cyan-500);
+  --color-brand-cyan-400: var(--sb-cyan-400);
+  --color-brand-cyan-50: var(--sb-cyan-50);
+
+  --color-surface: var(--sb-surface);
+  --color-surface-muted: var(--sb-surface-muted);
+  --color-surface-subtle: var(--sb-surface-subtle);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--sb-surface);
+  color: var(--sb-text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Subtle enterprise grid pattern */
+.bg-enterprise-grid {
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.045) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Custom subtle scrollbars for dashboard mockups */
+.sb-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.sb-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sb-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
 }
