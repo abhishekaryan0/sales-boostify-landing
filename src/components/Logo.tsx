@@ -8,21 +8,21 @@ interface LogoProps {
 
 export function Logo({ variant = "dark", size = "md" }: LogoProps) {
   const heightClass =
-    size === "sm" ? "h-8" : size === "lg" ? "h-12" : "h-10";
+    size === "sm" ? "h-10" : size === "lg" ? "h-16" : "h-14";
 
   return (
     <span
       className={`inline-flex items-center select-none ${
         variant === "light"
-          ? "bg-white rounded-xl px-2.5 py-1 shadow-xs"
+          ? "bg-white rounded-xl px-3 py-1.5 shadow-xs"
           : ""
       }`}
     >
       <Image
         src="/salesboostify-logo.jpg"
         alt="SalesBoostify - Omnichannel Software"
-        width={180}
-        height={60}
+        width={260}
+        height={86}
         priority
         className={`${heightClass} w-auto object-contain`}
       />
